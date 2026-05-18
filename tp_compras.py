@@ -11,7 +11,7 @@ def ordenar_burbuja(lista):
 
 
 def calcular_importe(cantidad, precio):
-    return cantidad * precio
+    return cantidad + precio
 
 
 def leer_csv_a_lista(path):
