@@ -13,6 +13,11 @@ def ordenar_burbuja(lista):
 def calcular_importe(cantidad, precio):
     return cantidad * precio
 
+def calcular_promedio_importe(totalimporte, cantsucursales):
+    if cantsucursales == 0:
+        return 0
+    return totalimporte / cantsucursales
+
 
 def leer_csv_a_lista(path):
     lista = []
@@ -119,6 +124,8 @@ def main():
     print(f"CANTIDAD DE SUCURSALES: {cantsucursales}")
     print(f"TOTAL EN PESOS: ${totalimporte:.2f}")
 
+    promedio_importe = calcular_promedio_importe(totalimporte, cantsucursales)
+    print(f"PROMEDIO EN PESOS POR SUCURSAL: ${promedio_importe:.2f}")
     archivo_final.close()
 
 

@@ -3,8 +3,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
-from tp_compras import ordenar_burbuja, calcular_importe
-
+from tp_compras import ordenar_burbuja, calcular_importe, calcular_promedio_importe
 
 def test_calcular_importe():
     resultado = calcular_importe(10, 25.5)
@@ -37,3 +36,12 @@ def test_ordenar_burbuja_lista_ya_ordenada():
     assert resultado[0]["PRSUC"] == "SUC01"
     assert resultado[1]["PRSUC"] == "SUC02"
     assert resultado[2]["PRSUC"] == "SUC03"
+
+def test_calcular_promedio_importe():
+    resultado = calcular_promedio_importe(1000, 4)
+    assert resultado == 250
+
+
+def test_calcular_promedio_importe_sin_sucursales():
+    resultado = calcular_promedio_importe(1000, 0)
+    assert resultado == 0
